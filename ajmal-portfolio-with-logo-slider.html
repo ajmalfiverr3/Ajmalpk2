@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammed Ajmal - E-commerce Specialist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --primary-dark: #1e293b;
+            --accent-orange: #f97316;
+            --accent-purple: #8b5cf6;
+            --accent-teal: #14b8a6;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 2rem 4rem;
+            background: linear-gradient(135deg, #7c7fe8 0%, #9d8fd9 50%, #b794d6 100%);
+            background-size: 400% 400%;
+            animation: gradient-bg 15s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes gradient-bg {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -250px;
+            right: -200px;
+            animation: float-glow 8s ease-in-out infinite;
+        }
+
+        #hero::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -200px;
+            left: -150px;
+            animation: float-glow 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float-glow {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translateY(-30px) scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            color: white;
+        }
+
+        .hero-content h3 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+        }
+
+        .hero-content h2 {
+            font-size: 1.6rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.95);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+        }
+
+        .hero-content p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.8s forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 1s forwards;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary-blue);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-blue);
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.5s forwards;
+            perspective: 1500px;
+        }
+
+        /* Main 3D Globe Container */
+        .hero-image-circle {
+            width: 450px;
+            height: 450px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.05s ease-out;
+            cursor: grab;
+        }
+
+        .hero-image-circle:active {
+            cursor: grabbing;
+        }
+
+        /* The 3D Sphere */
+        .globe-sphere {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            transform-style: preserve-3d;
+            background: 
+                radial-gradient(circle at 30% 30%, 
+                    rgba(255, 255, 255, 0.4) 0%,
+                    rgba(255, 255, 255, 0.2) 20%,
+                    transparent 40%
+                ),
+                radial-gradient(circle at 70% 70%, 
+                    rgba(0, 0, 0, 0.3) 0%,
+                    transparent 50%
+                ),
+                linear-gradient(135deg, 
+                    #8b9ff5 0%,
+                    #a5b3f7 20%,
+                    #c8d2fc 40%,
+                    #a5b3f7 60%,
+                    #8b9ff5 80%,
+                    #7c8ff6 100%
+                );
+            box-shadow: 
+                inset -40px -40px 80px rgba(124, 127, 232, 0.6),
+                inset 40px 40px 80px rgba(255, 255, 255, 0.3),
+                inset 0 0 100px rgba(157, 143, 217, 0.4),
+                0 0 0 1px rgba(124, 127, 232, 0.1),
+                0 50px 120px rgba(0, 0, 0, 0.4),
+                -30px -30px 80px rgba(255, 255, 255, 0.1);
+            animation: globe-spin 40s linear infinite;
+        }
+
+        @keyframes globe-spin {
+            0% {
+                transform: rotateY(0deg) rotateX(10deg);
+            }
+            100% {
+                transform: rotateY(360deg) rotateX(10deg);
+            }
+        }
+
+        /* Texture overlay - creates land/water effect */
+        .globe-texture {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(124, 127, 232, 0.4) 2%, transparent 3%),
+                radial-gradient(circle at 40% 25%, rgba(124, 127, 232, 0.3) 3%, transparent 4%),
+                radial-gradient(circle at 60% 35%, rgba(124, 127, 232, 0.5) 4%, transparent 5%),
+                radial-gradient(circle at 30% 50%, rgba(124, 127, 232, 0.4) 3%, transparent 4%),
+                radial-gradient(circle at 70% 45%, rgba(124, 127, 232, 0.3) 2%, transparent 3%),
+                radial-gradient(circle at 25% 70%, rgba(124, 127, 232, 0.5) 5%, transparent 6%),
+                radial-gradient(circle at 55% 65%, rgba(124, 127, 232, 0.4) 3%, transparent 4%),
+                radial-gradient(circle at 75% 75%, rgba(124, 127, 232, 0.3) 4%, transparent 5%),
+                radial-gradient(circle at 15% 85%, rgba(124, 127, 232, 0.4) 3%, transparent 4%),
+                radial-gradient(circle at 85% 60%, rgba(124, 127, 232, 0.5) 2%, transparent 3%);
+            opacity: 0.6;
+            mask-image: radial-gradient(circle, black 70%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle, black 70%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* Grid lines with 3D perspective */
+        .globe-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Latitude lines - horizontal with perspective */
+        .lat-line {
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.15);
+            left: 0;
+            transform-origin: center;
+            border-radius: 50%;
+        }
+
+        .lat-line:nth-child(1) { top: 10%; transform: scaleX(0.8) scaleY(0.3); opacity: 0.4; }
+        .lat-line:nth-child(2) { top: 22%; transform: scaleX(0.92) scaleY(0.5); opacity: 0.6; }
+        .lat-line:nth-child(3) { top: 35%; transform: scaleX(0.98); opacity: 0.8; }
+        .lat-line:nth-child(4) { top: 50%; transform: scaleX(1); opacity: 1; }
+        .lat-line:nth-child(5) { top: 65%; transform: scaleX(0.98); opacity: 0.8; }
+        .lat-line:nth-child(6) { top: 78%; transform: scaleX(0.92) scaleY(0.5); opacity: 0.6; }
+        .lat-line:nth-child(7) { top: 90%; transform: scaleX(0.8) scaleY(0.3); opacity: 0.4; }
+
+        /* Longitude lines - vertical with curve */
+        .lon-line {
+            position: absolute;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(255, 255, 255, 0.1) 10%,
+                rgba(255, 255, 255, 0.15) 50%,
+                rgba(255, 255, 255, 0.1) 90%,
+                transparent 100%
+            );
+            left: 50%;
+            top: 0;
+            transform-origin: center;
+        }
+
+        .lon-line:nth-child(8) { transform: translateX(-50%) rotateY(0deg); }
+        .lon-line:nth-child(9) { transform: translateX(-50%) rotateY(30deg); opacity: 0.8; }
+        .lon-line:nth-child(10) { transform: translateX(-50%) rotateY(60deg); opacity: 0.6; }
+        .lon-line:nth-child(11) { transform: translateX(-50%) rotateY(90deg); opacity: 0.5; }
+        .lon-line:nth-child(12) { transform: translateX(-50%) rotateY(120deg); opacity: 0.6; }
+        .lon-line:nth-child(13) { transform: translateX(-50%) rotateY(150deg); opacity: 0.8; }
+
+        /* Glossy shine effect */
+        .globe-shine {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: 
+                radial-gradient(circle at 28% 25%, 
+                    rgba(255, 255, 255, 0.8) 0%,
+                    rgba(255, 255, 255, 0.4) 10%,
+                    rgba(255, 255, 255, 0.1) 20%,
+                    transparent 40%
+                );
+            pointer-events: none;
+            animation: shine-pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes shine-pulse {
+            0%, 100% {
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Atmospheric glow */
+        .atmosphere {
+            position: absolute;
+            width: 470px;
+            height: 470px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle,
+                transparent 65%,
+                rgba(124, 127, 232, 0.3) 75%,
+                rgba(157, 143, 217, 0.4) 85%,
+                transparent 100%
+            );
+            pointer-events: none;
+            animation: atmosphere-pulse 5s ease-in-out infinite;
+            filter: blur(2px);
+        }
+
+        @keyframes atmosphere-pulse {
+            0%, 100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.02);
+            }
+        }
+
+        /* Orbiting Platform Logos - Multiple Orbits with Different Speeds */
+        .orbit-container {
+            position: absolute;
+            border: 2px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Inner Orbit - Fast (35s) */
+        .orbit-inner {
+            width: 580px;
+            height: 580px;
+            animation: orbit-fast 35s linear infinite;
+        }
+
+        /* Middle Orbit - Medium (50s) */
+        .orbit-middle {
+            width: 680px;
+            height: 680px;
+            animation: orbit-medium 50s linear infinite;
+        }
+
+        /* Outer Orbit - Slow (70s) */
+        .orbit-outer {
+            width: 780px;
+            height: 780px;
+            animation: orbit-slow 70s linear infinite;
+            border-style: dotted;
+        }
+
+        @keyframes orbit-fast {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes orbit-medium {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes orbit-slow {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .orbit-logo {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 10px 40px rgba(0, 0, 0, 0.3),
+                0 0 0 3px rgba(255, 255, 255, 0.5),
+                inset 0 0 20px rgba(0, 0, 0, 0.05);
+            padding: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .orbit-logo:hover {
+            transform: scale(1.15);
+            z-index: 100;
+        }
+
+        /* Inner orbit logos - counter-rotate at fast speed */
+        .orbit-inner .orbit-logo {
+            animation: logo-float 4s ease-in-out infinite, counter-rotate-fast 35s linear infinite reverse;
+        }
+
+        /* Middle orbit logos - counter-rotate at medium speed */
+        .orbit-middle .orbit-logo {
+            animation: logo-float 4s ease-in-out infinite, counter-rotate-medium 50s linear infinite reverse;
+        }
+
+        /* Outer orbit logos - counter-rotate at slow speed */
+        .orbit-outer .orbit-logo {
+            animation: logo-float 4s ease-in-out infinite, counter-rotate-slow 70s linear infinite reverse;
+        }
+
+        @keyframes counter-rotate-fast {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(-360deg);
+            }
+        }
+
+        @keyframes counter-rotate-medium {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(-360deg);
+            }
+        }
+
+        @keyframes counter-rotate-slow {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(-360deg);
+            }
+        }
+
+        @keyframes logo-float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-12px) rotate(0deg);
+            }
+        }
+
+        .orbit-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        /* Position logos on INNER orbit (2-3 logos) */
+        .orbit-inner .orbit-logo:nth-child(1) {
+            top: -35px;
+            left: 50%;
+            margin-left: -35px;
+            animation-delay: 0s, 0s;
+        }
+
+        .orbit-inner .orbit-logo:nth-child(2) {
+            top: 50%;
+            right: -35px;
+            margin-top: -35px;
+            animation-delay: 1s, 0s;
+        }
+
+        .orbit-inner .orbit-logo:nth-child(3) {
+            bottom: -35px;
+            left: 50%;
+            margin-left: -35px;
+            animation-delay: 2s, 0s;
+        }
+
+        /* Position logos on MIDDLE orbit (3 logos) */
+        .orbit-middle .orbit-logo:nth-child(1) {
+            top: 10%;
+            right: 12%;
+            animation-delay: 0.5s, 0s;
+        }
+
+        .orbit-middle .orbit-logo:nth-child(2) {
+            bottom: 10%;
+            right: 12%;
+            animation-delay: 1.5s, 0s;
+        }
+
+        .orbit-middle .orbit-logo:nth-child(3) {
+            top: 50%;
+            left: -35px;
+            margin-top: -35px;
+            animation-delay: 2.5s, 0s;
+        }
+
+        /* Position logos on OUTER orbit (2-3 logos) */
+        .orbit-outer .orbit-logo:nth-child(1) {
+            top: 15%;
+            left: 15%;
+            animation-delay: 1s, 0s;
+        }
+
+        .orbit-outer .orbit-logo:nth-child(2) {
+            bottom: 15%;
+            left: 15%;
+            animation-delay: 2s, 0s;
+        }
+
+        .orbit-outer .orbit-logo:nth-child(3) {
+            top: 50%;
+            right: -35px;
+            margin-top: -35px;
+            animation-delay: 3s, 0s;
+        }
+
+        /* Center Initials */
+        .hero-initials {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Playfair Display', serif;
+            font-size: 9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #e8ecff 50%, #d4dbff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            z-index: 10;
+            pointer-events: none;
+            text-shadow: 0 10px 40px rgba(124, 127, 232, 0.4);
+            animation: initials-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes initials-glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.6));
+            }
+        }
+
+        /* Twinkling stars */
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+            opacity: 0;
+            animation: star-twinkle 5s ease-in-out infinite;
+        }
+
+        @keyframes star-twinkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        .star:nth-child(20) { top: 5%; left: 8%; animation-delay: 0s; }
+        .star:nth-child(21) { top: 15%; right: 12%; animation-delay: 1s; }
+        .star:nth-child(22) { bottom: 18%; left: 15%; animation-delay: 2s; }
+        .star:nth-child(23) { bottom: 8%; right: 10%; animation-delay: 1.5s; }
+        .star:nth-child(24) { top: 40%; left: 3%; animation-delay: 0.5s; }
+        .star:nth-child(25) { top: 60%; right: 5%; animation-delay: 2.5s; }
+        .star:nth-child(26) { top: 25%; left: 20%; animation-delay: 3s; }
+        .star:nth-child(27) { bottom: 35%; right: 18%; animation-delay: 3.5s; }
+
+        /* About Section */
+        #about {
+            padding: 6rem 2rem;
+            background: var(--bg-light);
+        }
+
+        .about-header-card {
+            background: linear-gradient(135deg, #7c8ff6 0%, #6b7ce8 100%);
+            padding: 4rem 3rem;
+            border-radius: 25px;
+            text-align: center;
+            margin-bottom: 4rem;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        }
+
+        .about-header-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+            letter-spacing: 0.02em;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            object-fit: cover;
+            max-height: 650px;
+            transition: all 0.3s ease;
+        }
+
+        .about-image img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Experience Section */
+        #experience {
+            padding: 6rem 2rem;
+            background: var(--bg-white);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary-blue), var(--accent-purple));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -51px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px var(--primary-blue);
+        }
+
+        .timeline-badge {
+            display: inline-block;
+            background: var(--gradient-1);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark);
+        }
+
+        .timeline-item h4 {
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .timeline-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline-item ul li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.75rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .timeline-item ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-orange);
+            font-weight: bold;
+        }
+
+        /* Skills Section */
+        #skills {
+            padding: 6rem 2rem;
+            background: var(--bg-light);
+        }
+
+        /* Performance Dashboard */
+        .performance-dashboard {
+            margin-bottom: 4rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: 0 auto;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .dashboard-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin: 0;
+        }
+
+        .dashboard-period {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .dashboard-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .dashboard-stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--bg-light);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-stat-content {
+            width: 100%;
+        }
+
+        .dashboard-stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin: 0 0 0.5rem 0;
+            font-weight: 500;
+        }
+
+        .dashboard-stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin: 0;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Platform Logo Slider */
+        .platform-slider-section {
+            padding: 4rem 0;
+            background: white;
+            overflow: hidden;
+        }
+
+        .platform-slider-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .platform-slider-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .platform-slider-header p {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .logo-slider-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 2rem 0;
+        }
+
+        .logo-slider-track {
+            display: flex;
+            gap: 4rem;
+            animation: scroll-logos 30s linear infinite;
+            width: max-content;
+        }
+
+        .logo-slider-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll-logos {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .logo-item {
+            flex-shrink: 0;
+            width: 180px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo-item img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: grayscale(100%) opacity(0.7);
+            transition: filter 0.3s ease;
+        }
+
+        .logo-item:hover img {
+            filter: grayscale(0%) opacity(1);
+        }
+
+        /* Gradient fade edges */
+        .logo-slider-container::before,
+        .logo-slider-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 150px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .logo-slider-container::before {
+            left: 0;
+            background: linear-gradient(to right, white, transparent);
+        }
+
+        .logo-slider-container::after {
+            right: 0;
+            background: linear-gradient(to left, white, transparent);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 2rem 1.8rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary-blue);
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .skill-card:nth-child(2) {
+            border-top-color: var(--accent-orange);
+        }
+
+        .skill-card:nth-child(3) {
+            border-top-color: var(--accent-purple);
+        }
+
+        .skill-card:nth-child(4) {
+            border-top-color: var(--accent-teal);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: var(--primary-dark);
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card ul li {
+            padding: 0.5rem 0;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-card ul li::before {
+            content: '✓';
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        /* Projects Section */
+        #projects {
+            padding: 6rem 2rem;
+            background: var(--bg-white);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            height: 250px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .project-card:nth-child(2) .project-image {
+            background: var(--gradient-2);
+        }
+
+        .project-card:nth-child(3) .project-image {
+            background: var(--gradient-3);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tag {
+            background: var(--bg-light);
+            color: var(--primary-blue);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .project-content p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Activities Section */
+        #activities {
+            padding: 6rem 2rem;
+            background: var(--bg-light);
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .activity-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid transparent;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .activity-card:nth-child(1) {
+            border-top-color: #667eea;
+        }
+
+        .activity-card:nth-child(2) {
+            border-top-color: #f97316;
+        }
+
+        .activity-card:nth-child(3) {
+            border-top-color: #0071e3;
+        }
+
+        .activity-card:nth-child(4) {
+            border-top-color: #14b8a6;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .activity-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .activity-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .activity-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .activity-card ul li {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .activity-card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        .activity-card:nth-child(2) ul li::before {
+            color: var(--accent-orange);
+        }
+
+        .activity-card:nth-child(3) ul li::before {
+            color: #0071e3;
+        }
+
+        .activity-card:nth-child(4) ul li::before {
+            color: var(--accent-teal);
+        }
+
+        /* Contact Section */
+        #contact {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        #contact h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        #contact p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            background: white;
+            color: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-info-item svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-container,
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-image {
+                text-align: center;
+            }
+
+            .hero-image-circle {
+                width: 300px;
+                height: 300px;
+            }
+
+            .hero-initials {
+                font-size: 6rem;
+            }
+
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+
+            .timeline {
+                padding-left: 30px;
+            }
+
+            .timeline-item {
+                padding-left: 1.5rem;
+            }
+
+            .skills-grid,
+            .activities-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .dashboard-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-image-circle {
+                width: 250px;
+                height: 250px;
+            }
+
+            .hero-initials {
+                font-size: 5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .about-header-card {
+                padding: 3rem 2rem;
+            }
+
+            .about-header-card h2 {
+                font-size: 3rem;
+            }
+
+            .projects-grid,
+            .skills-grid,
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .dashboard-stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-card {
+                padding: 1.5rem;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="logo">Muhammed Ajmal</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#activities">Activities</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h3>Hello, I'm</h3>
+                <h1>Muhammed<br>Ajmal</h1>
+                <h2>E-commerce Specialist</h2>
+                <p>Passionate about driving online sales growth through strategic marketplace management, product optimization, and innovative digital solutions. Specialized in managing premium toy and stationery brands across multiple e-commerce platforms.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Atmospheric Glow -->
+                <div class="atmosphere"></div>
+                
+                <!-- INNER ORBIT - Fast (35s) - 3 platforms -->
+                <div class="orbit-container orbit-inner">
+                    <!-- Amazon -->
+                    <div class="orbit-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" onerror="this.parentElement.innerHTML='<span style=\'font-size:1.2rem;font-weight:bold\'>Amazon</span>'">
+                    </div>
+                    <!-- Noon -->
+                    <div class="orbit-logo">
+                        <img src="https://www.noon.com/_nuxt/img/logo-en.4fc9e3f.svg" alt="Noon" onerror="this.parentElement.innerHTML='<span style=\'color:#FFC600;font-weight:bold;font-size:1.2rem\'>noon</span>'">
+                    </div>
+                    <!-- Shopify -->
+                    <div class="orbit-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Shopify_logo_2018.svg" alt="Shopify" onerror="this.parentElement.innerHTML='<span style=\'color:#96BF48;font-weight:bold\'>Shopify</span>'">
+                    </div>
+                </div>
+                
+                <!-- MIDDLE ORBIT - Medium (50s) - 3 platforms -->
+                <div class="orbit-container orbit-middle">
+                    <!-- Trendyol -->
+                    <div class="orbit-logo">
+                        <img src="https://cdn.dsmcdn.com/web/logo/ty-web.svg" alt="Trendyol" onerror="this.parentElement.innerHTML='<span style=\'color:#F27A1A;font-weight:bold;font-size:1.5rem\'>T</span>'">
+                    </div>
+                    <!-- InstaShop -->
+                    <div class="orbit-logo">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23FF6B6B'/%3E%3Ctext x='50' y='60' font-size='50' text-anchor='middle' fill='white'%3E🛍️%3C/text%3E%3C/svg%3E" alt="InstaShop">
+                    </div>
+                    <!-- Google Store -->
+                    <div class="orbit-logo">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%234285F4'/%3E%3Ctext x='50' y='60' font-size='50' text-anchor='middle' fill='white'%3E🌐%3C/text%3E%3C/svg%3E" alt="Google Store">
+                    </div>
+                </div>
+                
+                <!-- OUTER ORBIT - Slow (70s) - 2 platforms -->
+                <div class="orbit-container orbit-outer">
+                    <!-- Talabat -->
+                    <div class="orbit-logo">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='15' fill='%23FF5A00'/%3E%3Ctext x='50' y='60' font-size='20' fill='white' font-weight='bold' text-anchor='middle'%3ETalabat%3C/text%3E%3C/svg%3E" alt="Talabat">
+                    </div>
+                    <!-- Dubai Store -->
+                    <div class="orbit-logo">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23FFD700'/%3E%3Ctext x='50' y='60' font-size='45' text-anchor='middle'%3E🏪%3C/text%3E%3C/svg%3E" alt="Dubai Store">
+                    </div>
+                </div>
+                
+                <!-- Main 3D Globe Container -->
+                <div class="hero-image-circle" id="earth-globe">
+                    <!-- The Sphere with texture -->
+                    <div class="globe-sphere">
+                        <!-- Texture overlay (continents/landmass effect) -->
+                        <div class="globe-texture"></div>
+                        
+                        <!-- Grid lines container -->
+                        <div class="globe-grid">
+                            <!-- Latitude lines (horizontal) -->
+                            <div class="lat-line"></div>
+                            <div class="lat-line"></div>
+                            <div class="lat-line"></div>
+                            <div class="lat-line"></div>
+                            <div class="lat-line"></div>
+                            <div class="lat-line"></div>
+                            <div class="lat-line"></div>
+                            
+                            <!-- Longitude lines (vertical) -->
+                            <div class="lon-line"></div>
+                            <div class="lon-line"></div>
+                            <div class="lon-line"></div>
+                            <div class="lon-line"></div>
+                            <div class="lon-line"></div>
+                            <div class="lon-line"></div>
+                        </div>
+                        
+                        <!-- Glossy shine/highlight -->
+                        <div class="globe-shine"></div>
+                    </div>
+                    
+                    <!-- Center Initials (floating above globe) -->
+                    <span class="hero-initials">MA</span>
+                </div>
+                
+                <!-- Twinkling Stars -->
+                <span class="star"></span>
+                <span class="star"></span>
+                <span class="star"></span>
+                <span class="star"></span>
+                <span class="star"></span>
+                <span class="star"></span>
+                <span class="star"></span>
+                <span class="star"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-container">
+            <!-- About Header with Gradient -->
+            <div class="about-header-card">
+                <h2>About</h2>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="ajmal-about-photo.png" alt="Muhammed Ajmal" onerror="this.src='ajmal-photo.jpg'">
+                </div>
+                <div class="about-text">
+                    <h3>Hi! I'm Muhammed Ajmal PK</h3>
+                    <p>I'm a 25-year-old e-commerce specialist from Kerala, India, currently based in the UAE. My journey in e-commerce began with a passion for understanding consumer behavior and optimizing online sales channels. I specialize in managing premium toy and stationery brands across multiple marketplaces.</p>
+                    <p>With a background in Commerce and Finance, combined with technical expertise in ERP systems and marketplace management, I bring a unique blend of business acumen and technical proficiency to drive e-commerce success. I've successfully managed operations across Amazon, Noon, Trendyol, InstaShop, Talabat, and company websites.</p>
+                    <p>Currently working at ASPIRE BOOKS, I manage renowned brands like LEGO, CoComelon, Barbie, and ZURU, ensuring optimal product visibility, competitive pricing, and seamless order fulfillment across multiple platforms. My goal is to leverage data-driven strategies and innovative digital solutions to maximize online sales and customer satisfaction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Work Experience</h2>
+                <p>My professional journey in e-commerce, logistics, and finance</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-badge">November 2025 - Present</span>
+                    <h3>E-commerce Specialist</h3>
+                    <h4>ASPIRE BOOKS | Al Ain, Abu Dhabi, UAE</h4>
+                    <ul>
+                        <li>Manage premium toy and stationery brands including LEGO, CoComelon, Barbie, and ZURU across multiple e-commerce platforms</li>
+                        <li>Oversee product listings, pricing strategies, and inventory management across Amazon, Noon, Trendyol, InstaShop, and Talabat</li>
+                        <li>Maintain and optimize the company's e-commerce website for enhanced user experience and conversion rates</li>
+                        <li>Coordinate with suppliers and logistics partners to ensure timely product delivery and stock availability</li>
+                        <li>Analyze sales data and market trends to identify opportunities for revenue growth and market expansion</li>
+                        <li>Implement SEO strategies and marketing campaigns to improve product visibility and drive traffic</li>
+                        <li>Handle customer inquiries, reviews, and feedback to maintain high customer satisfaction ratings</li>
+                        <li>Monitor competitor pricing and promotions to maintain competitive positioning</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-badge">2023 - 2025</span>
+                    <h3>E-Commerce Specialist</h3>
+                    <h4>Escube Industries LLC | UAQ, UAE</h4>
+                    <ul>
+                        <li>Managed product listings, pricing, and inventory updates across Amazon, Noon, Google Store, and company website</li>
+                        <li>Handled FBA dispatch, invoicing, payment reconciliation, and sales optimization</li>
+                        <li>Monitored performance metrics, implemented SEO strategies, and leveraged Google Analytics for traffic growth</li>
+                        <li>Coordinated with marketing teams to execute promotional campaigns and improve product visibility</li>
+                        <li>Analyzed customer behavior and sales data to identify trends and optimize product offerings</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-badge">2023 - 2025</span>
+                    <h3>Logistics Coordinator</h3>
+                    <h4>Escube Industries LLC | UAQ, UAE</h4>
+                    <ul>
+                        <li>Oversaw import/export clearance, cargo transport, duty exemptions, and customs documentation (Invoices, BLs)</li>
+                        <li>Coordinated with freight forwarders, customs, and warehouse teams to ensure timely deliveries</li>
+                        <li>Tracked shipments, resolved claims, and optimized logistics costs</li>
+                        <li>Maintained accurate records for audits and compliance with international trade regulations</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-badge">2023 - 2025</span>
+                    <h3>Public Relations Officer (PRO)</h3>
+                    <h4>Escube Industries LLC | UAQ, UAE</h4>
+                    <ul>
+                        <li>Managed visas, labor contracts, license renewals, and government documentation</li>
+                        <li>Liaised with UAE government authorities (Immigration, DED, Municipality, MOHRE)</li>
+                        <li>Ensured compliance with regulations and maintained HR/PRO documentation</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-badge">December 2022 - June 2023</span>
+                    <h3>Accountant</h3>
+                    <h4>Kairali Fuels (Franchise of Nayara Energy Ltd.) | Thrissur, Kerala, India</h4>
+                    <ul>
+                        <li>Worked as an Accountant handling day-to-day accounting operations</li>
+                        <li>Managed accounts records and supported HR and Accounts departments</li>
+                        <li>Led accounting activities as Head of the Accounting Department</li>
+                        <li>Maintained financial documentation and ensured internal compliance</li>
+                        <li>Recognized as a valuable contributor during the tenure</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>My Expertise</h2>
+                <p>Technical and professional skills I bring to the table</p>
+            </div>
+            
+            <!-- Performance Dashboard Card -->
+            <div class="performance-dashboard">
+                <div class="dashboard-card">
+                    <div class="dashboard-header">
+                        <h3>📊 Performance Metrics</h3>
+                        <span class="dashboard-period">2023 - 2025</span>
+                    </div>
+                    <div class="dashboard-stats-grid">
+                        <div class="dashboard-stat-item">
+                            <div class="dashboard-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                                <svg width="24" height="24" fill="white" viewBox="0 0 24 24">
+                                    <path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/>
+                                </svg>
+                            </div>
+                            <div class="dashboard-stat-content">
+                                <p class="dashboard-stat-label">Total Sales</p>
+                                <h4 class="dashboard-stat-value">AED 2.5M+</h4>
+                            </div>
+                        </div>
+                        <div class="dashboard-stat-item">
+                            <div class="dashboard-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                                <svg width="24" height="24" fill="white" viewBox="0 0 24 24">
+                                    <path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/>
+                                </svg>
+                            </div>
+                            <div class="dashboard-stat-content">
+                                <p class="dashboard-stat-label">Orders Processed</p>
+                                <h4 class="dashboard-stat-value">15,000+</h4>
+                            </div>
+                        </div>
+                        <div class="dashboard-stat-item">
+                            <div class="dashboard-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <svg width="24" height="24" fill="white" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                            </div>
+                            <div class="dashboard-stat-content">
+                                <p class="dashboard-stat-label">Customer Satisfaction</p>
+                                <h4 class="dashboard-stat-value">98%</h4>
+                            </div>
+                        </div>
+                        <div class="dashboard-stat-item">
+                            <div class="dashboard-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                <svg width="24" height="24" fill="white" viewBox="0 0 24 24">
+                                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                                </svg>
+                            </div>
+                            <div class="dashboard-stat-content">
+                                <p class="dashboard-stat-label">Platforms Managed</p>
+                                <h4 class="dashboard-stat-value">6+</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Platform Logo Slider -->
+            <div class="platform-slider-section">
+                <div class="platform-slider-header">
+                    <h3>Trusted Platforms</h3>
+                    <p>E-commerce marketplaces I manage and optimize</p>
+                </div>
+                <div class="logo-slider-container">
+                    <div class="logo-slider-track">
+                        <!-- First set of logos -->
+                        <div class="logo-item">
+                            <img src="amazon-logo.png" alt="Amazon" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:1.5rem;font-weight:bold;color:#FF9900\'>Amazon</span>'">
+                        </div>
+                        <div class="logo-item">
+                            <img src="noon-logo.png" alt="Noon" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:1.5rem;font-weight:bold;color:#FFC600\'>noon</span>'">
+                        </div>
+                        <div class="logo-item">
+                            <img src="trendyol-logo.png" alt="Trendyol" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:1.5rem;font-weight:bold;color:#F27A1A\'>Trendyol</span>'">
+                        </div>
+                        <div class="logo-item">
+                            <img src="shopify-logo.png" alt="Shopify" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:1.5rem;font-weight:bold;color:#96BF48\'>Shopify</span>'">
+                        </div>
+                        <div class="logo-item">
+                            <img src="instashop-logo.png" alt="InstaShop" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:1.5rem;font-weight:bold;color:#FF6B6B\'>InstaShop</span>'">
+                        </div>
+                        <div class="logo-item">
+                            <img src="talabat-logo.png" alt="Talabat" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:1.5rem;font-weight:bold;color:#FF5A00\'>Talabat</span>'">
+                        </div>
+                        <div class="logo-item">
+                            <img src="website-logo.png" alt="Website" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:1.5rem;font-weight:bold;color:#0071e3\'>🌐 Website</span>'">
+                        </div>
+                        
+                        <!-- Duplicate set for seamless loop -->
+                        <div class="logo-item">
+                            <img src="amazon-logo.png" alt="Amazon" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:1.5rem;font-weight:bold;color:#FF9900\'>Amazon</span>'">
+                        </div>
+                        <div class="logo-item">
+                            <img src="noon-logo.png" alt="Noon" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:1.5rem;font-weight:bold;color:#FFC600\'>noon</span>'">
+                        </div>
+                        <div class="logo-item">
+                            <img src="trendyol-logo.png" alt="Trendyol" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:1.5rem;font-weight:bold;color:#F27A1A\'>Trendyol</span>'">
+                        </div>
+                        <div class="logo-item">
+                            <img src="shopify-logo.png" alt="Shopify" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:1.5rem;font-weight:bold;color:#96BF48\'>Shopify</span>'">
+                        </div>
+                        <div class="logo-item">
+                            <img src="instashop-logo.png" alt="InstaShop" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:1.5rem;font-weight:bold;color:#FF6B6B\'>InstaShop</span>'">
+                        </div>
+                        <div class="logo-item">
+                            <img src="talabat-logo.png" alt="Talabat" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:1.5rem;font-weight:bold;color:#FF5A00\'>Talabat</span>'">
+                        </div>
+                        <div class="logo-item">
+                            <img src="website-logo.png" alt="Website" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:1.5rem;font-weight:bold;color:#0071e3\'>🌐 Website</span>'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🛒</div>
+                    <h3>E-commerce Management</h3>
+                    <ul>
+                        <li>Amazon Seller Central</li>
+                        <li>Noon Seller Hub</li>
+                        <li>Trendyol</li>
+                        <li>InstaShop & Talabat</li>
+                        <li>Product Listing Optimization</li>
+                        <li>Inventory Management</li>
+                        <li>Order Fulfillment</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📊</div>
+                    <h3>Analytics & Reporting</h3>
+                    <ul>
+                        <li>Market Research</li>
+                        <li>Data Analytics</li>
+                        <li>Google Analytics</li>
+                        <li>Sales Performance Tracking</li>
+                        <li>Competitor Analysis</li>
+                        <li>Customer Behavior Analysis</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">💻</div>
+                    <h3>Technical Skills</h3>
+                    <ul>
+                        <li>Tally ERP Software</li>
+                        <li>Odoo ERP System</li>
+                        <li>MS Office Suite</li>
+                        <li>AI Integration Tools</li>
+                        <li>Adobe Photoshop</li>
+                        <li>Canva Design</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🎯</div>
+                    <h3>Professional Skills</h3>
+                    <ul>
+                        <li>Strategic Planning</li>
+                        <li>Supply Chain Coordination</li>
+                        <li>Multi-tasking Ability</li>
+                        <li>Customer Service</li>
+                        <li>Communication</li>
+                        <li>Social Media Marketing</li>
+                        <li>Organizational Skills</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Featured Projects</h2>
+                <p>Highlights of my professional achievements</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">🎮</div>
+                    <div class="project-content">
+                        <h3>Multi-Brand Marketplace Management</h3>
+                        <div class="project-tags">
+                            <span class="project-tag">Amazon</span>
+                            <span class="project-tag">Noon</span>
+                            <span class="project-tag">Trendyol</span>
+                            <span class="project-tag">Talabat</span>
+                        </div>
+                        <p>Successfully managing premium toy and stationery brands (LEGO, CoComelon, Barbie, ZURU) across multiple e-commerce platforms, ensuring optimal visibility, competitive pricing, and seamless operations.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">📈</div>
+                    <div class="project-content">
+                        <h3>E-commerce Website Optimization</h3>
+                        <div class="project-tags">
+                            <span class="project-tag">SEO</span>
+                            <span class="project-tag">Analytics</span>
+                            <span class="project-tag">UX Design</span>
+                        </div>
+                        <p>Maintained and optimized company websites, implementing SEO strategies, improving user experience, and leveraging Google Analytics to drive traffic growth and increase conversion rates.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🚚</div>
+                    <div class="project-content">
+                        <h3>Logistics & Supply Chain Coordination</h3>
+                        <div class="project-tags">
+                            <span class="project-tag">Import/Export</span>
+                            <span class="project-tag">Customs</span>
+                            <span class="project-tag">Freight</span>
+                        </div>
+                        <p>Managed end-to-end logistics operations including import/export clearance, cargo coordination, customs documentation, and freight forwarding to ensure timely product deliveries.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Beyond Work</h2>
+                <p>My interests and additional qualifications</p>
+            </div>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <h3>🎓 Academic Excellence</h3>
+                    <ul>
+                        <li>Bachelor of Commerce and Finance from Calicut University (2019-2022)</li>
+                        <li>DIFA Diploma in Indian & Foreign Accounting from G-TEC Education (2023)</li>
+                        <li>Strong foundation in business and finance</li>
+                    </ul>
+                </div>
+
+                <div class="activity-card">
+                    <h3>🌐 Multilingual Communication</h3>
+                    <ul>
+                        <li>Fluent in English, Malayalam, Hindi, and Tamil</li>
+                        <li>Effective communication with diverse customers, suppliers, and team members</li>
+                        <li>Across different regions and markets</li>
+                    </ul>
+                </div>
+
+                <div class="activity-card">
+                    <h3>🚗 UAE Driving License</h3>
+                    <ul>
+                        <li>Valid UAE driving license</li>
+                        <li>Visa Validity: Dec-12-2025</li>
+                        <li>Ensures mobility and flexibility for business operations</li>
+                        <li>Client meetings across the UAE</li>
+                    </ul>
+                </div>
+
+                <div class="activity-card">
+                    <h3>📱 Social Media Presence</h3>
+                    <ul>
+                        <li>Active on social media platforms</li>
+                        <li>Staying updated with latest e-commerce trends</li>
+                        <li>Digital marketing strategies</li>
+                        <li>Industry best practices to continuously improve professional skills</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-container">
+            <h2>Let's Connect</h2>
+            <p>I'm always interested in exploring new opportunities and collaborations.<br>Feel free to reach out!</p>
+            
+            <div class="contact-info">
+                <div class="contact-info-item">
+                    <svg fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    <a href="/cdn-cgi/l/email-protection#4a2b20272b262c233c2f38790a2d272b232664292527" style="color: white; text-decoration: none;"><span class="__cf_email__" data-cfemail="c9a8a3a4a8a5afa0bfacbbfa89aea4a8a0a5e7aaa6a4">[email&#160;protected]</span></a>
+                </div>
+                <div class="contact-info-item">
+                    <svg fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM19 12h2c0-4.97-4.03-9-9-9v2c3.87 0 7 3.13 7 7zm-4 0h2c0-2.76-2.24-5-5-5v2c1.66 0 3 1.34 3 3z"/>
+                    </svg>
+                    <span>+971 523837891</span>
+                </div>
+            </div>
+            
+            <a href="/cdn-cgi/l/email-protection#60010a0d010c06091605125320070d01090c4e030f0d" class="btn btn-primary">Say Hello</a>
+            
+            <div class="contact-links">
+                <a href="https://github.com/ajmalfiverr3" class="social-link" target="_blank" title="GitHub">
+                    <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/muhammed-ajmal-pk-271156395/" class="social-link" target="_blank" title="LinkedIn">
+                    <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/ajmal.pk__/" class="social-link" target="_blank" title="Instagram">
+                    <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24">
+                        <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/>
+                    </svg>
+                </a>
+                <a href="https://wa.me/971523837891" class="social-link" target="_blank" title="WhatsApp">
+                    <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Muhammed Ajmal PK. All rights reserved.</p>
+        <p>Designed & Built with passion | Based in UAE</p>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle (basic implementation)
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.skill-card, .project-card, .activity-card, .timeline-item, .dashboard-stat-item, .dashboard-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Ultra-Smooth Continuous Globe Rotation
+        const earthGlobe = document.getElementById('earth-globe');
+        const globeSphere = earthGlobe.querySelector('.globe-sphere');
+        let isDragging = false;
+        let startX, startY;
+        let currentRotationX = 10;  // Slight tilt
+        let currentRotationY = 0;
+        let rotationSpeed = 0.15; // Slower, smoother rotation
+        let velocityX = 0;
+        let velocityY = 0;
+        let animationId;
+
+        // Continuous smooth rotation loop
+        function smoothRotate() {
+            if (!isDragging) {
+                // Auto-rotate continuously
+                currentRotationY += rotationSpeed;
+                
+                // Apply inertia if exists
+                if (Math.abs(velocityX) > 0.01 || Math.abs(velocityY) > 0.01) {
+                    velocityX *= 0.97; // Smoother decay
+                    velocityY *= 0.97;
+                    
+                    currentRotationY += velocityX * 0.05;
+                    currentRotationX -= velocityY * 0.05;
+                }
+                
+                // Keep X rotation in realistic bounds
+                currentRotationX = Math.max(5, Math.min(15, currentRotationX));
+                
+                // Apply transform
+                globeSphere.style.transform = `rotateX(${currentRotationX}deg) rotateY(${currentRotationY}deg)`;
+            }
+            
+            animationId = requestAnimationFrame(smoothRotate);
+        }
+
+        // Start the perpetual rotation
+        smoothRotate();
+
+        // Drag interaction
+        earthGlobe.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            startY = e.clientY;
+            earthGlobe.style.cursor = 'grabbing';
+            velocityX = 0;
+            velocityY = 0;
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            
+            const deltaX = e.clientX - startX;
+            const deltaY = e.clientY - startY;
+            
+            velocityX = deltaX * 0.8;
+            velocityY = deltaY * 0.8;
+            
+            currentRotationY += velocityX * 0.15;
+            currentRotationX -= velocityY * 0.15;
+            
+            currentRotationX = Math.max(5, Math.min(15, currentRotationX));
+            
+            globeSphere.style.transform = `rotateX(${currentRotationX}deg) rotateY(${currentRotationY}deg)`;
+            
+            startX = e.clientX;
+            startY = e.clientY;
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            earthGlobe.style.cursor = 'grab';
+            // Velocity will naturally blend back into auto-rotation
+        });
+
+        // Touch support
+        earthGlobe.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            velocityX = 0;
+            velocityY = 0;
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            
+            const deltaX = e.touches[0].clientX - startX;
+            const deltaY = e.touches[0].clientY - startY;
+            
+            velocityX = deltaX * 0.8;
+            velocityY = deltaY * 0.8;
+            
+            currentRotationY += velocityX * 0.15;
+            currentRotationX -= velocityY * 0.15;
+            
+            currentRotationX = Math.max(5, Math.min(15, currentRotationX));
+            
+            globeSphere.style.transform = `rotateX(${currentRotationX}deg) rotateY(${currentRotationY}deg)`;
+            
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        }, { passive: true });
+
+        document.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+    </script>
+</body>
+</html>
